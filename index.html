@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TimeWise - Smart Daily Planner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>⏰ TimeWise</h1>
+    <p class="tagline">Plan smart. Stay on time.</p>
+    <div class="form-panel">
+      <form id="scheduleForm" aria-label="Add schedule item">
+        <input type="text" id="activityInput" placeholder="Activity..." aria-label="Activity" required />
+        <input type="time" id="timeInput" aria-label="Time" required />
+        <input type="date" id="itemDateInput" aria-label="Date" required />
+        <button type="submit" class="primary">➕ Add</button>
+      </form>
+      <p class="hint">Add an activity with time and date. Use the controls below to navigate dates.</p>
+    </div>
+
+    <div class="main">
+      <div class="controls">
+        <button id="prevDay">◀</button>
+        <input type="date" id="dateInput" />
+        <button id="nextDay">▶</button>
+        <button id="todayBtn">Today</button>
+      </div>
+
+      <ul id="scheduleList" role="list"></ul>
+    </div>
+    <!-- Reminder modal -->
+    <div id="reminderModal" class="modal" aria-hidden="true">
+      <div class="modal-content">
+        <h3 id="modalTitle">Reminder</h3>
+        <p id="modalMessage"></p>
+        <div class="modal-actions">
+        
+          <button id="dismissBtn">Dismiss</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <!-- Load app as a module (app.js imports Firebase modular SDK) -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
